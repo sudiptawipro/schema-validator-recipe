@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Recipe Clipper — Structured Output Demo",
+  "version": "0.1.0",
+  "description": "Clips a recipe from any page into schema-validated JSON using streaming Gemini models.",
+  "permissions": ["sidePanel", "storage", "scripting"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Clip this recipe"
+  },
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["eval/pages/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

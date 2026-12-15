@@ -1,0 +1,20 @@
+The Maillard reaction, explained
+
+Why does a seared steak taste different from a boiled one? The answer is a set of
+chemical reactions first described by Louis-Camille Maillard in 1912, between amino
+acids and reducing sugars at temperatures above roughly 140C.
+
+The reaction produces hundreds of distinct aroma compounds — pyrazines, furans,
+thiophenes — none of which are present in the raw ingredient. This is why browning
+is not merely cosmetic.
+
+Three conditions matter: temperature, moisture, and pH. Water boils at 100C, well
+below the threshold, which is why anything wet browns slowly or not at all. Drying
+the surface of meat before it hits the pan is the single highest-leverage thing a
+home cook can do.
+
+Alkaline conditions accelerate the reaction, which is the reason some pretzel
+recipes call for a lye bath, and why a pinch of bicarbonate of soda in onions
+speeds caramelisation dramatically.
+
+Related reading: our guides to searing, to stock, and to pressure cooking.

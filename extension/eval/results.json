@@ -1,0 +1,285 @@
+{
+  "provenance": {
+    "ranAt": "2026-12-15 17:32",
+    "commit": "uncommitted",
+    "corpusFiles": 3,
+    "repeats": 1,
+    "models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "modes": [
+      "native",
+      "prompt"
+    ],
+    "pricingCheckedOn": "2026-12-15",
+    "pricing": {
+      "gemini-3.1-flash-lite": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "gemini-3.5-flash-lite": {
+        "input": 0.3,
+        "output": 2.5
+      }
+    }
+  },
+  "rows": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "native",
+      "tasks": 3,
+      "runs": 3,
+      "successPct": 100,
+      "firstTryValidPct": 100,
+      "retryRescued": 0,
+      "p50Ms": 2623,
+      "p95Ms": 2822,
+      "p50TtftMs": 1327,
+      "costPer100": 0.06951666666666666,
+      "failureStages": {}
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "prompt",
+      "tasks": 3,
+      "runs": 3,
+      "successPct": 100,
+      "firstTryValidPct": 100,
+      "retryRescued": 0,
+      "p50Ms": 2188,
+      "p95Ms": 2647,
+      "p50TtftMs": 1159,
+      "costPer100": 0.06491666666666666,
+      "failureStages": {}
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "native",
+      "tasks": 3,
+      "runs": 3,
+      "successPct": 67,
+      "firstTryValidPct": 0,
+      "retryRescued": 2,
+      "p50Ms": 6523,
+      "p95Ms": 7188,
+      "p50TtftMs": 932,
+      "costPer100": 0.11263333333333334,
+      "failureStages": {
+        "semantic": 1,
+        "transport": 1,
+        "parse": 2
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "prompt",
+      "tasks": 3,
+      "runs": 3,
+      "successPct": 100,
+      "firstTryValidPct": 100,
+      "retryRescued": 0,
+      "p50Ms": 6150,
+      "p95Ms": 7440,
+      "p50TtftMs": 4441,
+      "costPer100": 0.10284333333333334,
+      "failureStages": {}
+    }
+  ],
+  "raw": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "native",
+      "file": "00-synthetic-clean.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 2623,
+      "ttftMs": 1229,
+      "costUsd": 0.00086575,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "native",
+      "file": "00-synthetic-not-a-recipe.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 1593,
+      "ttftMs": 1327,
+      "costUsd": 0.00026375,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "native",
+      "file": "00-synthetic-ranges.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 2822,
+      "ttftMs": 1612,
+      "costUsd": 0.000956,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "prompt",
+      "file": "00-synthetic-clean.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 2188,
+      "ttftMs": 939,
+      "costUsd": 0.00077275,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "prompt",
+      "file": "00-synthetic-not-a-recipe.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 2064,
+      "ttftMs": 1792,
+      "costUsd": 0.00026375,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "mode": "prompt",
+      "file": "00-synthetic-ranges.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 2647,
+      "ttftMs": 1159,
+      "costUsd": 0.000911,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "native",
+      "file": "00-synthetic-clean.txt",
+      "rep": 1,
+      "ok": false,
+      "firstAttemptValid": false,
+      "retryRescued": false,
+      "totalMs": 6412,
+      "ttftMs": 5561,
+      "costUsd": 0.0009188,
+      "attempts": 2,
+      "failStages": [
+        "semantic",
+        "transport"
+      ],
+      "failErrors": [
+        "/ingredients/5 unit \"piece\" requires a quantity, got null",
+        "Gemini 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "native",
+      "file": "00-synthetic-not-a-recipe.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": false,
+      "retryRescued": true,
+      "totalMs": 6523,
+      "ttftMs": 907,
+      "costUsd": 0.0005502,
+      "attempts": 2,
+      "failStages": [
+        "parse"
+      ],
+      "failErrors": [
+        "JSON.parse failed: Unexpected end of JSON input"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "native",
+      "file": "00-synthetic-ranges.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": false,
+      "retryRescued": true,
+      "totalMs": 7188,
+      "ttftMs": 932,
+      "costUsd": 0.00191,
+      "attempts": 2,
+      "failStages": [
+        "parse"
+      ],
+      "failErrors": [
+        "JSON.parse failed: Unexpected end of JSON input"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "prompt",
+      "file": "00-synthetic-clean.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 7440,
+      "ttftMs": 6179,
+      "costUsd": 0.0012362999999999999,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "prompt",
+      "file": "00-synthetic-not-a-recipe.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 5306,
+      "ttftMs": 407,
+      "costUsd": 0.00038579999999999995,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "mode": "prompt",
+      "file": "00-synthetic-ranges.txt",
+      "rep": 1,
+      "ok": true,
+      "firstAttemptValid": true,
+      "retryRescued": false,
+      "totalMs": 6150,
+      "ttftMs": 4441,
+      "costUsd": 0.0014632,
+      "attempts": 1,
+      "failStages": [],
+      "failErrors": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Recipe Clipper</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <h1>Recipe Clipper <span>·</span> structured output</h1>
+
+    <div class="controls">
+      <button id="clip" class="primary">Clip &amp; compare</button>
+    </div>
+
+    <div class="compare-line" id="compare-line">Comparing two models</div>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="native" checked> Native schema</label>
+      <label><input type="checkbox" id="sabotage"> Force failure</label>
+      <a href="#" id="open-options">Settings</a>
+    </div>
+
+    <div class="quicklinks">
+      <span>Try a recipe:</span>
+      <a href="#" class="qlink" data-url="https://www.bbcgoodfood.com/recipes/collection/easy-recipes">BBC Good Food</a>
+      <a href="#" class="qlink" data-url="https://www.allrecipes.com/recipes/">Allrecipes</a>
+      <a href="#" class="qlink" data-url="https://www.seriouseats.com/recipes-5117790">Serious Eats</a>
+    </div>
+  </header>
+
+  <nav role="tablist">
+    <button class="tab" id="tab-compare" role="tab" aria-selected="true" aria-controls="panel-compare">Compare</button>
+    <button class="tab" id="tab-metrics" role="tab" aria-selected="false" aria-controls="panel-metrics">Metrics</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-compare" role="tabpanel">
+      <div id="status-slot"></div>
+      <details class="toggle-help">
+        <summary>What the two toggles do</summary>
+        <ul>
+          <li><strong>Native schema</strong> — ON: Gemini enforces the JSON shape itself, so
+            output is usually valid on the first try. OFF: the JSON is only asked for in the prompt.</li>
+          <li><strong>Force failure</strong> — ON: injects a bad instruction so the model returns
+            invalid JSON on purpose, to show the retry fixing it. <strong>Turn Native schema OFF
+            for this to work</strong> — native mode overrides the sabotage, so nothing fails.</li>
+        </ul>
+      </details>
+      <div id="summary-slot"></div>
+      <div id="models-slot">
+        <p class="empty">Open a recipe page and press <strong>Clip &amp; compare</strong> to run both models.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-metrics" role="tabpanel" hidden>
+      <h2 class="section-label">This session</h2>
+      <p class="section-note">Measured live from each response, as you clip.</p>
+      <div id="session-slot"><p class="empty">No clips yet this session.</p></div>
+      <hr>
+      <h2 class="section-label">Baseline run</h2>
+      <p class="section-note">The frozen test behind the headline numbers. Re-run with
+        <code>npm run eval</code>; it runs both models over the practice pages below.</p>
+      <div id="baseline-slot"><p class="empty">Run <code>npm run eval</code> to generate these tables.</p></div>
+
+      <div class="explain">
+        <h3 class="pages-label">How to read this</h3>
+        <ul>
+          <li><strong>Two tables, two modes.</strong> Each model is tested two ways.
+            <em>Native schema</em> = Gemini is told to enforce the JSON shape itself.
+            <em>Prompt only</em> = the JSON is just asked for in the prompt, not enforced.</li>
+          <li><strong>1st-try valid</strong> = valid JSON on the first attempt.
+            <strong>Success</strong> adds the ones the single <strong>retry</strong> rescued
+            (the model gets one more try with the validator's errors fed back).</li>
+          <li><strong>Cost /100</strong> is the projected cost of <em>100 clips</em>
+            (average cost of one clip × 100) — not this run's total. A clip that needs a retry
+            makes a second API call, so its cost roughly doubles; that is usually why one mode
+            costs more than the other.</li>
+        </ul>
+      </div>
+
+      <h3 class="pages-label">Practice pages used</h3>
+      <div id="pages-slot" class="pages"></div>
+
+      <div class="conclusions">
+        <h3 class="pages-label">Conclusions</h3>
+        <ul>
+          <li>Structured output works end to end: both models return <strong>schema-valid</strong>
+            recipes, streamed live as they arrive.</li>
+          <li>Validation earns its keep — the schema and semantic checks catch real errors a naive
+            "it's JSON" check would miss (wrong types, extra keys, a unit with no quantity,
+            truncated output).</li>
+          <li>The <strong>single retry</strong> is the reliability trick: feeding the validator's
+            errors back usually turns a first-try miss into an end-to-end success.</li>
+          <li><strong>Native vs prompt is a real tradeoff</strong>, measured per model — native
+            constrains the shape but can still need a retry; prompt is simpler but less guaranteed.</li>
+          <li>Cost tracks retries and output length: fewer retries, cheaper clips.</li>
+          <li><em>Caveat:</em> only 3 practice pages here — directional, not definitive. Swap in
+            ~20 real pages before quoting the numbers as findings.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="ghost" id="copy" disabled>Copy JSON</button>
+    <button class="ghost" id="download" disabled>Download</button>
+  </footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

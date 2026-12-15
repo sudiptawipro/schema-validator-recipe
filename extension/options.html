@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Recipe Clipper — Settings</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <style>
+    body { height: auto; overflow: auto; display: block; padding: 32px; max-width: 760px; margin: 0 auto; }
+    label.field { display: block; margin-bottom: 6px; font-size: 12px; color: var(--ink-soft); }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--line-strong);
+      border-radius: 8px; background: var(--surface-raised); font: 13px var(--mono); color: var(--ink);
+    }
+    .row { margin-bottom: 20px; }
+    .hint { font-size: 12px; color: var(--ink-faint); margin: 6px 0 0; }
+    .model-row { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .model-row code { flex: 1; font: 12px var(--mono); }
+    .model-row input { width: 92px; padding: 5px 7px; border: 1px solid var(--line-strong); border-radius: 6px; font: 12px var(--mono); }
+  </style>
+</head>
+<body>
+  <h1>Recipe Clipper <span>·</span> settings</h1>
+
+  <div class="row">
+    <label class="field" for="key">Gemini API key</label>
+    <input type="password" id="key" placeholder="AIza…" autocomplete="off">
+    <p class="hint">Stored in <code>chrome.storage.local</code> on this machine only. Get one at aistudio.google.com/apikey</p>
+  </div>
+
+  <div class="row">
+    <button class="primary" id="discover">Discover models</button>
+    <span id="discover-status" class="hint"></span>
+  </div>
+
+  <div class="row">
+    <h3>Available models &amp; pricing</h3>
+    <p class="hint">USD per 1M tokens. Read current figures off
+      <code>ai.google.dev/gemini-api/docs/pricing</code> and enter them — an unpriced model reports
+      "unpriced" rather than a misleading $0.</p>
+    <div id="models"></div>
+  </div>
+
+  <div class="row">
+    <label class="field" for="checked-on">Pricing verified on (YYYY-MM-DD)</label>
+    <input type="text" id="checked-on" placeholder="2026-12-14">
+    <p class="hint">Stamped into the metrics tab so any cost figure is auditable.</p>
+  </div>
+
+  <button class="primary" id="save">Save</button>
+  <button class="ghost" id="done" style="margin-left:8px;padding:8px 14px;">Done</button>
+  <span id="save-status" class="hint"></span>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
