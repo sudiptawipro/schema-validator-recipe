@@ -6,7 +6,7 @@ Paste the **spoken lines only** into an AI-voice tool.
 | Time | On screen | Say (voiceover) |
 |------|-----------|-----------------|
 | 0:00 | The side panel | "This is Recipe Clipper — a Chrome extension that turns any recipe page into clean, schema-validated JSON, using two Gemini models side by side." |
-| 0:12 | Click **Clip & compare** | "I'm on a recipe page. I press Clip and compare, and both models start streaming their answers live, right here in the JSON panel." |
+| 0:12 | Click **Clip this page** | "I'm on a recipe page. I press Clip this page, and both models start streaming their answers live, right here in the JSON panel." |
 | 0:24 | Model comparison cards | "At the top, the model comparison shows how each one did — whether the JSON was valid, on the first try, how fast, and the cost." |
 | 0:36 | Clipped section | "Below that, the Clipped section shows the finished recipe each model produced — title, ingredients, and steps. That's the actual useful output." |
 | 0:50 | — | "The core idea of the project is that we don't just trust the model. Every reply is checked against a strict schema, and if it fails, we retry once with the error." |
@@ -20,7 +20,7 @@ Paste the **spoken lines only** into an AI-voice tool.
 
 ### Spoken lines only (for pasting into a TTS tool)
 This is Recipe Clipper — a Chrome extension that turns any recipe page into clean, schema-validated JSON, using two Gemini models side by side.
-I'm on a recipe page. I press Clip and compare, and both models start streaming their answers live, right here in the JSON panel.
+I'm on a recipe page. I press Clip this page, and both models start streaming their answers live, right here in the JSON panel.
 At the top, the model comparison shows how each one did — whether the JSON was valid, on the first try, how fast, and the cost.
 Below that, the Clipped section shows the finished recipe each model produced — title, ingredients, and steps. That's the actual useful output.
 The core idea of the project is that we don't just trust the model. Every reply is checked against a strict schema, and if it fails, we retry once with the error.

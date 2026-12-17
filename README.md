@@ -41,9 +41,9 @@ Then load it into Chrome:
 1. Click the extension, then **Settings**.
 2. Paste your Gemini key (get one at `aistudio.google.com/apikey`) and press
    **Discover models**. You'll see the two demo models.
-3. Enter prices (USD per 1M tokens) so the Metrics tab can show cost:
+3. Enter prices (USD per 1M tokens) so the Benchmark tab can show cost:
+   - `gemini-3.1-flash-lite` → input **0.25**, output **1.50**
    - `gemini-3.5-flash-lite` → input **0.30**, output **2.50**
-   - `gemini-3.5-flash` → leave blank (Google lists no price; it shows "unpriced")
 4. Press **Save**, then **Done**.
 
 > On the free tier your real cost is $0. These prices just let the demo show a realistic
@@ -53,11 +53,20 @@ Then load it into Chrome:
 
 ## 3. Use it
 
+The panel has three tabs:
+
+- **Clip & insights** — where you clip and read the results.
+- **Under the hood** — a plain-language explainer of the three validation checks, plus the exact schema.
+- **Benchmark** — the frozen baseline numbers (see §4).
+
+To clip:
+
 1. Open any recipe page (there are quick-links to a few recipe sites in the panel).
-2. Click **Clip & compare**.
-3. Watch both models stream their JSON, then see:
-   - a **comparison table** (valid? / first-try? / retry? / time / cost),
-   - each model's **validated recipe** and its **attempts** (including what the retry fixed).
+2. Click **Clip this page**.
+3. Watch both models stream their JSON, then see them side by side:
+   - a **model comparison** (valid? / first-try? / retry? / time / cost),
+   - each model's **clipped recipe**, its **JSON**, and its **attempts** (including what the retry fixed).
+   - When a reply fails, the offending JSON fields are highlighted **in red** with a plain-language reason.
 
 **Two toggles:**
 - **Native schema** — asks Gemini to enforce the JSON shape itself (usually valid first try).
@@ -67,7 +76,7 @@ Then load it into Chrome:
 
 ---
 
-## 4. Baseline numbers (Metrics tab)
+## 4. Baseline numbers (Benchmark tab)
 
 The headline numbers come from a repeatable test, not from live clicking. To (re)run it:
 
@@ -78,7 +87,7 @@ npm run eval             # runs both models over the practice pages
 
 - Default run = 36 calls. For a quick run: `REPEATS=1 npm run eval` (12 calls).
 - It writes `RESULTS.md` and `extension/eval/results.json`.
-- **Reload the extension** afterward to see the new table on the Metrics tab.
+- **Reload the extension** afterward to see the new table on the Benchmark tab.
 - The three practice pages behind the numbers are linked on that tab, so you can show them.
 
 **The four metrics, in plain words:**

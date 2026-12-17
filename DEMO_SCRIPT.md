@@ -17,23 +17,23 @@ Keep it to one or two takes; small stumbles are fine.
 **Say:** "This is a Chrome extension that turns any recipe web page into clean,
 schema-validated JSON — using two Gemini models so I can compare them side by side."
 
-## 2 · Clip & compare  (0:15–1:00)
-**Do:** Click **Clip & compare**. Let both columns stream.
-**Say:** "I press Clip and compare. Both models stream their output live. Every reply is
+## 2 · Clip this page  (0:15–1:00)
+**Do:** Click **Clip this page**. Let both columns stream.
+**Say:** "I press Clip this page. Both models stream their output live. Every reply is
 checked against a strict JSON schema, and this table compares them — did it produce valid
 JSON, on the first try, how fast, and the cost. The newer, cheaper model here is also the
 more reliable one."
 
 ## 3 · The validation + retry  (1:00–1:45)
-**Do:** Turn **Native schema OFF**, turn **Force failure ON**, click **Clip & compare**.
+**Do:** Turn **Native schema OFF**, turn **Force failure ON**, click **Clip this page**.
 Point at Attempt 1's red errors, then Attempt 2.
 **Say:** "The core idea is: validate every reply, and retry once. To show that, I'll force a
 bad response. Attempt one is rejected — you can see the exact validator errors. The retry
 feeds those errors back to the model, and attempt two comes back valid. That's the recovery
 loop working."
 
-## 4 · Metrics & honesty  (1:45–2:20)
-**Do:** Open the **Metrics** tab. Scroll the two baseline tables and the failure column.
+## 4 · Benchmark & honesty  (1:45–2:20)
+**Do:** Open the **Benchmark** tab. Scroll the two baseline tables and the failure column.
 **Say:** "These are baseline numbers from a repeatable test. Notice native schema isn't a
 guarantee — a model can still return broken JSON or break a logic rule — so we always
 validate. The failure column says why, in plain language. And because I'm on the free tier,
