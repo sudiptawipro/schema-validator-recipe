@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Clipper — how it works</title>
+<style>
+  :root{
+    --bg:#f0eee6; --surface:#faf9f5; --raised:#fffdf9;
+    --ink:#211f1b; --soft:#5c564d; --faint:#8a8276;
+    --line:#e7e2d8; --line-strong:#d9d2c5;
+    --accent:#d97757; --accent-ink:#a5452a; --accent-wash:#f6e4db;
+    --good:#4a7c59; --good-wash:#e3efe6;
+    --bad:#c0442e; --bad-wash:#f6ddd5;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgba(60,50,40,.05),0 6px 18px rgba(60,50,40,.07);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:40px 24px 64px;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:10px}
+  .kicker{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+  h1{font:600 30px/1.2 var(--serif);margin:8px 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--soft);font-size:15px;max-width:560px;margin:0 auto}
+
+  .legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:20px 0 28px}
+  .legend span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--soft)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .dot.ext{background:var(--accent)}
+  .dot.srv{background:#b9b1a2}
+  .dot.out{background:var(--good)}
+
+  /* flow */
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0}
+  .card{
+    width:100%;max-width:560px;background:var(--raised);
+    border:1px solid var(--line-strong);border-radius:14px;
+    padding:16px 18px;box-shadow:var(--shadow);position:relative;
+  }
+  .card .num{
+    position:absolute;left:-14px;top:-14px;width:30px;height:30px;border-radius:50%;
+    background:var(--accent);color:#fff;font:700 14px/30px var(--sans);text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .card h3{margin:0 0 3px;font:600 16px var(--sans)}
+  .card p{margin:0;color:var(--soft);font-size:13.5px}
+  .tag{
+    position:absolute;right:14px;top:14px;font:600 10.5px var(--sans);
+    letter-spacing:.03em;padding:3px 9px;border-radius:20px;border:1px solid var(--line-strong);
+    color:var(--soft);background:var(--surface);
+  }
+  .tag.ext{color:var(--accent-ink);border-color:var(--accent-wash);background:var(--accent-wash)}
+  .tag.srv{color:#6f685c}
+  code{font-family:var(--mono);font-size:12px;background:var(--surface);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--accent-ink)}
+
+  .arrow{width:2px;height:26px;background:var(--line-strong);position:relative}
+  .arrow::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);
+    border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--line-strong)}
+  .arrow.lbl::before{content:attr(data-l);position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    white-space:nowrap;font-size:11.5px;color:var(--faint);font-style:italic}
+
+  /* the two models */
+  .models{display:flex;gap:12px;width:100%;max-width:560px}
+  .models .card{max-width:none;flex:1}
+  .models .card h3{font-size:14px}
+
+  /* validation gates */
+  .gates{width:100%;max-width:560px;background:var(--surface);
+    border:1px dashed var(--accent);border-radius:16px;padding:14px;position:relative}
+  .gates .num{position:absolute;left:-14px;top:-14px;width:30px;height:30px;border-radius:50%;
+    background:var(--accent);color:#fff;font:700 14px/30px var(--sans);text-align:center;box-shadow:var(--shadow)}
+  .gates > .glabel{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+  .gates > .glabel b{font:600 15px var(--sans)}
+  .gates > .glabel span{font-size:12px;color:var(--soft)}
+  .gate-row{display:flex;gap:10px}
+  .gate{flex:1;background:var(--raised);border:1px solid var(--line-strong);border-radius:11px;padding:12px}
+  .gate .g-n{font:700 11px var(--mono);color:var(--accent-ink)}
+  .gate h4{margin:4px 0 3px;font:600 13.5px var(--sans)}
+  .gate p{margin:0;font-size:12px;color:var(--soft)}
+  .gate .tool{display:block;margin-top:7px;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+  .mini-arrow{align-self:center;color:var(--line-strong);font-size:18px;padding:0 1px}
+
+  /* decision + branches */
+  .decide{width:100%;max-width:560px;text-align:center;
+    background:var(--raised);border:1px solid var(--line-strong);border-radius:12px;
+    padding:12px;font:600 15px var(--sans);box-shadow:var(--shadow)}
+  .branches{display:flex;gap:14px;width:100%;max-width:560px;align-items:stretch}
+  .branch{flex:1;border-radius:14px;padding:15px 16px;position:relative}
+  .branch.ok{background:var(--good-wash);border:1px solid #bcd6c3}
+  .branch.no{background:var(--bad-wash);border:1px solid #e9c3b7}
+  .branch h3{margin:0 0 4px;font:600 15px var(--sans)}
+  .branch.ok h3{color:var(--good)} .branch.no h3{color:var(--bad)}
+  .branch p{margin:0;font-size:13px;color:var(--soft)}
+  .retry-note{margin-top:10px;padding-top:10px;border-top:1px dashed #e0b9ac;font-size:12px;color:var(--bad)}
+  .retry-note b{color:var(--bad)}
+
+  .loop{display:flex;align-items:center;gap:8px;max-width:560px;width:100%;
+    margin:14px 0 2px;padding:10px 14px;background:var(--accent-wash);
+    border:1px solid #ecc9bb;border-radius:12px;color:var(--accent-ink);font-size:13px}
+  .loop .ico{font-size:17px}
+  .loop b{font-weight:600}
+
+  .how{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.5}
+  .how b{color:var(--accent-ink);font-weight:600}
+  .how code{font-size:10.5px;padding:0 4px}
+  .note{display:flex;align-items:flex-start;gap:9px;max-width:560px;width:100%;margin:12px 0 2px;
+    padding:12px 15px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;
+    color:var(--soft);font-size:13px;line-height:1.5}
+  .note .ico{font-size:15px;color:var(--accent);line-height:1.4}
+  .note b{color:var(--ink);font-weight:600}
+  .note code{font-size:11px}
+
+  /* worked examples */
+  .eg{margin-top:11px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+  .eg-cap{font:600 9.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:6px 10px;border-bottom:1px solid var(--line)}
+  .eg-body{padding:10px 12px}
+  .egwrap{width:100%;max-width:560px}
+  pre.eg-code{font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--soft);white-space:pre-wrap;word-break:break-word;margin:0}
+  .eg-code .k{color:var(--accent-ink)}
+  .eg-code .s{color:#3f7d53}
+  .eg-code .n{color:#2f6f9f}
+  .eg-code .c{color:var(--faint)}
+  .eg-code .bad{background:var(--bad-wash);color:var(--bad);border-radius:3px;padding:0 3px}
+  .eg-code .ok{background:var(--good-wash);color:var(--good);border-radius:3px;padding:0 3px}
+  .eg-url{display:flex;align-items:center;gap:5px;padding:6px 9px;background:#efe9df;border-bottom:1px solid var(--line)}
+  .eg-url i{width:7px;height:7px;border-radius:50%;background:#cfc6b7}
+  .eg-url span{margin-left:6px;font-family:var(--mono);font-size:9.5px;color:var(--faint)}
+  .eg-web p{margin:0 0 7px;font-size:11px;line-height:1.5}
+  .eg-web .story{color:#b7afa1}
+  .eg-web .jump{color:var(--faint);font-style:italic;font-size:10px;margin:0 0 7px}
+  .eg-web .recipe{color:var(--soft);background:var(--accent-wash);border-radius:6px;padding:8px 10px;margin:0}
+  .eg-web .recipe b{color:var(--accent-ink)}
+  .mini-card{font-size:11.5px;color:var(--soft)}
+  .mini-card h5{margin:0 0 6px;font:600 16px var(--serif);color:var(--ink)}
+  .mini-chips{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap}
+  .mini-chips span{font-size:10px;padding:2px 9px;border-radius:20px;background:var(--accent-wash);color:var(--accent-ink)}
+  .mini-h{font:600 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:9px 0 4px}
+  .mini-card ul,.mini-card ol{margin:0;padding-left:18px}
+  .mini-card li{margin:2px 0}
+  .mini-card b{color:var(--accent-ink);font-family:var(--mono);font-size:10.5px}
+  .analogy{max-width:560px;width:100%;margin:12px 0 2px;padding:12px 15px;border-radius:12px;
+    background:var(--accent-wash);border:1px solid #ecc9bb;color:var(--accent-ink);font-size:13px;line-height:1.55}
+  .analogy b{font-weight:600}
+  .analogy code{font-size:11px;background:#fff;border:1px solid #ecc9bb;border-radius:4px;padding:0 4px;color:var(--accent-ink)}
+
+  .foot{max-width:560px;width:100%;margin:26px auto 0;color:var(--faint);font-size:12px;text-align:center}
+  .foot code{font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">How it works</div>
+    <h1>From a messy recipe page to clean, validated JSON</h1>
+    <p class="sub">The same loop runs for each model: ask, stream the answer, check it three ways, and retry once if it's wrong.</p>
+  </header>
+
+  <div class="legend">
+    <span><i class="dot ext"></i> Runs in the extension (our code)</span>
+    <span><i class="dot srv"></i> Runs on Gemini's servers</span>
+    <span><i class="dot out"></i> Final output</span>
+  </div>
+
+  <div class="flow">
+
+    <div class="card">
+      <span class="num">1</span><span class="tag srv">browser</span>
+      <h3>Read the page</h3>
+      <p>Grab the recipe page's visible text — no HTML, just the words a reader sees.</p>
+      <div class="how"><b>How:</b> <code>chrome.scripting.executeScript</code> injects a one-line function into the tab that returns <code>document.body.innerText</code> — blank lines collapsed, trimmed, capped at 24k characters. No scraping library.</div>
+      <div class="eg">
+        <div class="eg-url"><i></i><i></i><i></i><span>nonnaskitchen.com/garlic-butter-pasta</span></div>
+        <div class="eg-body eg-web">
+          <p class="story">Growing up in Naples, every Sunday my grandmother would gather the whole family… (≈900 words of backstory, three photos, two ads)</p>
+          <p class="jump">↓ Jump to Recipe</p>
+          <p class="recipe"><b>Garlic Butter Pasta</b> — Serves 4<br>2 cloves garlic · 200g spaghetti · 50g butter · salt<br>1. Boil the pasta. 2. Melt butter, stir in garlic…</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow lbl" data-l="page text"></div>
+
+    <div class="card">
+      <span class="num">2</span><span class="tag ext">extension</span>
+      <h3>Build the prompt</h3>
+      <p>The page text plus our rules. On a retry, the previous attempt's errors are added
+         so the model knows exactly what to fix.</p>
+      <div class="how"><b>How:</b> <code>buildPrompt()</code> builds one plain string — the rules (quantity is a number, unit from a fixed list, number steps from 1, JSON only), then any retry errors, then the page text. <b>What goes to the model:</b> that string; in <em>native</em> mode the schema is also sent as <code>responseSchema</code>.</div>
+      <div class="eg">
+        <div class="eg-cap">What we send — the prompt (shortened)</div>
+        <div class="eg-body"><pre class="eg-code"><span class="c">You extract recipes into strict JSON.
+Rules: "quantity" is a NUMBER; "unit" from a fixed list;
+number steps from 1; output JSON only — no prose.</span>
+--- PAGE TEXT ---
+Garlic Butter Pasta — Serves 4
+2 cloves garlic · 200g spaghetti · 50g butter · salt
+1. Boil the pasta. 2. Melt butter, stir in garlic…
+--- END PAGE TEXT ---</pre></div>
+      </div>
+    </div>
+
+    <div class="arrow lbl" data-l="prompt (+ schema)"></div>
+
+    <div class="models">
+      <div class="card">
+        <span class="num">3</span><span class="tag srv">streaming</span>
+        <h3>Gemini model A</h3>
+        <p>Answer streams back token by token (SSE). <em>Native schema</em> can ask Gemini to
+           enforce the shape — but only the shape.</p>
+        <div class="how"><b>How:</b> a plain <code>fetch()</code> POST to <code>:streamGenerateContent?alt=sse</code> — no SDK. We read the response stream and append each token as it arrives.</div>
+      </div>
+      <div class="card">
+        <span class="tag srv">streaming</span>
+        <h3>Gemini model B</h3>
+        <p>Runs in parallel on the same page, so the two can be compared head to head.</p>
+      </div>
+    </div>
+
+    <div class="egwrap">
+      <div class="eg">
+        <div class="eg-cap">What the model returns — JSON only, no prose</div>
+        <div class="eg-body"><pre class="eg-code">{
+  <span class="k">"title"</span>: <span class="s">"Garlic Butter Pasta"</span>,
+  <span class="k">"servings"</span>: <span class="n">4</span>,
+  <span class="k">"ingredients"</span>: [
+    { <span class="k">"item"</span>: <span class="s">"garlic"</span>, <span class="k">"quantity"</span>: <span class="n">2</span>, <span class="k">"unit"</span>: <span class="s">"clove"</span> },
+    { <span class="k">"item"</span>: <span class="s">"spaghetti"</span>, <span class="k">"quantity"</span>: <span class="n">200</span>, <span class="k">"unit"</span>: <span class="s">"g"</span> }
+  ],
+  <span class="k">"steps"</span>: [ { <span class="k">"n"</span>: <span class="n">1</span>, <span class="k">"instruction"</span>: <span class="s">"Boil the pasta."</span> } ]
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="arrow lbl" data-l="raw text"></div>
+
+    <div class="gates">
+      <span class="num">4</span>
+      <div class="glabel"><b>Validate — three gates, in order</b><span>all in the extension, after the model replies</span></div>
+      <div class="gate-row">
+        <div class="gate">
+          <div class="g-n">GATE 1</div>
+          <h4>Is it JSON?</h4>
+          <p>Strip any code fences, then parse it.</p>
+          <span class="tool">JSON.parse()</span>
+        </div>
+        <div class="mini-arrow">→</div>
+        <div class="gate">
+          <div class="g-n">GATE 2</div>
+          <h4>Does it fit the schema?</h4>
+          <p>Right fields, right types, within bounds.</p>
+          <span class="tool">JSON Schema · Ajv</span>
+        </div>
+        <div class="mini-arrow">→</div>
+        <div class="gate">
+          <div class="g-n">GATE 3</div>
+          <h4>Do the values make sense?</h4>
+          <p>Step order, no duplicate ingredients, a unit needs a quantity.</p>
+          <span class="tool">custom checks</span>
+        </div>
+      </div>
+      <div class="how"><b>How:</b> Gate 1 <code>JSON.parse</code> (after stripping code fences) · Gate 2 a <b>precompiled Ajv</b> validator (<code>validate.bundle.js</code>, built by esbuild — no eval, safe under the extension's CSP) · Gate 3 hand-written checks in <code>semantic.js</code>. The schema itself lives in <code>schema.js</code> as standard JSON&nbsp;Schema.</div>
+      <div class="eg">
+        <div class="eg-cap">What the gates catch — examples</div>
+        <div class="eg-body"><pre class="eg-code"><span class="ok">✓ "quantity": 2</span>        a number — passes
+<span class="bad">✕ "quantity": "2 cups"</span>  text, not a number — Gate 2 rejects
+<span class="bad">✕ "chef_notes": "…"</span>     a field not in the schema — Gate 2 rejects
+<span class="bad">✕ step "n": 0</span>           steps must start at 1 — Gate 3 rejects</pre></div>
+      </div>
+    </div>
+
+    <div class="arrow"></div>
+
+    <div class="decide">Did all three gates pass?</div>
+
+    <div class="arrow"></div>
+
+    <div class="branches">
+      <div class="branch ok">
+        <h3>✓ Yes → clean recipe JSON</h3>
+        <p><code>clipRecipe()</code> hands back the JSON object that passed all three gates — that <em>is</em> the clean result.</p>
+      </div>
+      <div class="branch no">
+        <h3>✗ No → retry once</h3>
+        <p>Send the same request again <b>with the exact errors attached</b>, so the model can correct itself.</p>
+        <div class="retry-note">After the 2nd failed try it <b>stops</b> and reports why. A network error → <b>no retry</b> (resending won't help).</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="ico">▣</span>
+      <div>The model returns <b>JSON only</b> — there's no separate description. The <b>clipped recipe</b> card is built from that JSON <b>after</b> it passes all three gates: <code>recipeCard()</code> reads the validated object and renders the title, ingredients and steps, with the raw JSON shown next to it. If it never passes, you see the attempts instead — no card.</div>
+    </div>
+
+    <div class="egwrap">
+      <div class="eg">
+        <div class="eg-cap">What the app shows — built from that JSON</div>
+        <div class="eg-body">
+          <div class="mini-card">
+            <h5>Garlic Butter Pasta</h5>
+            <div class="mini-chips"><span>Serves 4</span><span>Prep 5 min</span><span>easy</span></div>
+            <div class="mini-h">Ingredients</div>
+            <ul><li><b>2 clove</b> garlic</li><li><b>200 g</b> spaghetti</li><li><b>50 g</b> butter</li></ul>
+            <div class="mini-h">Method</div>
+            <ol><li>Boil the pasta.</li><li>Melt the butter, stir in the garlic.</li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analogy">
+      <b>So how does code write this so cleanly, with no LLM?</b> It doesn't write anything.
+      The model already did the hard part — turning a messy page into labelled fields. After that
+      it's just a <b>form</b>: the model fills it in, the code prints the filled form. Rendering is a
+      loop that drops <code>quantity</code>, <code>unit</code> and <code>item</code> into their slots —
+      no understanding, no guessing. That's the whole payoff of structured output.
+    </div>
+
+    <div class="loop">
+      <span class="ico">↺</span>
+      <div><b>The retry loop</b> — the errors from the gates flow back into step 2, one time only. That single retry rescues most first-try misses.</div>
+    </div>
+
+  </div>
+
+  <p class="foot">
+    Gemini only ever enforces the <em>shape</em> (native schema). The three gates above run in the
+    extension and are stricter — which is why a "valid-shaped" reply can still be rejected, and why the retry matters.
+  </p>
+</div>
+</body>
+</html>
