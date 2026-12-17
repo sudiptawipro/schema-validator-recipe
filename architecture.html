@@ -199,7 +199,18 @@ Garlic Butter Pasta — Serves 4
         <p>The schema also goes to Gemini as <code>responseSchema</code>. Gemini constrains the output to that <b>shape</b> while it decodes — usually valid on the first try.</p>
         <div class="eg">
           <div class="eg-cap"><span>What we send — same prompt + schema</span></div>
-          <div class="eg-body"><pre class="eg-code"><span class="c">// the same prompt text, and attached:</span>
+          <div class="eg-body"><pre class="eg-code">You extract recipes into strict JSON.
+Rules:
+• quantity = number or null (never a string)
+• unit = one of g, ml, tsp, cup … none
+• number steps from 1, no gaps
+• Output JSON only. No commentary.
+
+<span class="c">--- PAGE TEXT ---</span>
+<span class="c">[visible text of the page]</span>
+<span class="c">--- END PAGE TEXT ---</span>
+
+<span class="c">// …and attached to the call:</span>
 responseSchema: {
   <span class="k">type</span>: <span class="s">"object"</span>,
   <span class="k">properties</span>: { title, servings,
