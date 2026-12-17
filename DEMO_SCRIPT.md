@@ -1,7 +1,10 @@
 # Demo video script — Recipe Clipper
 
-A ~3-minute screen recording. Read the **Say** lines aloud while doing the **Do** actions.
+A ~2.5-minute screen recording. Read the **Say** lines aloud while doing the **Do** actions.
 Keep it to one or two takes; small stumbles are fine.
+
+> Most of the explaining happens on the diagram (section 1). In the app, keep the narration
+> short — just show each piece doing what the diagram already described.
 
 ## Before you hit record
 - Open **`architecture.html`** in a browser tab (double-click the file) — the demo **starts there**.
@@ -13,7 +16,7 @@ Keep it to one or two takes; small stumbles are fine.
 
 ---
 
-## 1 · The pipeline  (0:00–0:50)
+## 1 · The pipeline  (0:00–0:55)
 **Do:** Show **`architecture.html`** full-screen. Walk down the diagram as you talk.
 **Say:** "Before I show the app, here's what's actually happening under the hood. We read the
 recipe page's visible text, wrap it in a prompt with our rules and a target schema, and send
@@ -22,35 +25,33 @@ has to pass three gates: is it valid JSON, does it match the schema, and do the 
 sense — step order, no duplicate ingredients, a unit needs a quantity. If all three pass, we
 get clean JSON. If any fails, we retry once and feed the exact errors back — and that single
 retry rescues most misses. Gemini only ever enforces the *shape*; our three gates are
-stricter, and that's the whole point of the project."
+stricter, and that's the whole point of the project. I also show the two ways we call the
+model — *native*, where the schema is enforced, and *prompt-only*, where we just ask for JSON
+— which is the comparison in the benchmark."
 
-## 2 · Over to the app  (0:50–1:05)
+## 2 · Over to the app  (0:55–1:05)
 **Do:** Switch to the recipe page with the side panel open.
 **Say:** "Now the real thing — here's the extension running next to a recipe page."
 
-## 3 · Clip this page  (1:05–1:45)
+## 3 · Clip this page  (1:05–1:30)
 **Do:** Click **Clip this page**. Let both columns stream.
-**Say:** "I press Clip this page. Both models stream their output live. Every reply is
-checked against a strict JSON schema, and this table compares them — did it produce valid
-JSON, on the first try, how fast, and the cost. The newer, cheaper model here is also the
-more reliable one."
+**Say:** "Here it is for real. I clip the page — both models stream live, and the comparison
+up top shows valid / first-try / speed / cost. Exactly the flow from the diagram."
 
-## 4 · The validation + retry  (1:45–2:30)
+## 4 · The retry, live  (1:30–2:00)
 **Do:** Turn **Native schema OFF**, turn **Force failure ON**, click **Clip this page**.
 Point at Attempt 1's red errors, then Attempt 2.
-**Say:** "The core idea is: validate every reply, and retry once. To show that, I'll force a
-bad response. Attempt one is rejected — you can see the exact validator errors. The retry
-feeds those errors back to the model, and attempt two comes back valid. That's the recovery
-loop working."
+**Say:** "Now the retry I described. I force a bad reply — attempt one is rejected, errors in
+red. The retry feeds those back and attempt two is valid. One model recovers, the other
+doesn't — so the retry helps, but isn't a guarantee."
 
-## 5 · Benchmark & honesty  (2:30–3:00)
+## 5 · Benchmark & honesty  (2:00–2:20)
 **Do:** Open the **Benchmark** tab. Scroll the two baseline tables and the failure column.
-**Say:** "These are baseline numbers from a repeatable test. Notice native schema isn't a
-guarantee — a model can still return broken JSON or break a logic rule — so we always
-validate. The failure column says why, in plain language. And because I'm on the free tier,
-real cost is zero; these are list-price-equivalent numbers, dated so they're auditable."
+**Say:** "The Benchmark tab has the frozen numbers — both models, native versus prompt-only,
+with the failure reasons in plain language. And since I'm on the free tier, the cost column is
+a dated list-price estimate, not a real charge."
 
-## 6 · Close  (3:00–3:15)
+## 6 · Close  (2:20–2:35)
 **Do:** Briefly show the GitHub repo page.
 **Say:** "The whole thing is on GitHub — the extension, the evaluation harness, and the
 results — fully reproducible. Thanks for watching."

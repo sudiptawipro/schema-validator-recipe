@@ -1,38 +1,33 @@
 # Voiceover script (timestamped) — Recipe Clipper demo
 
-Target length ~3:10. Timestamps are a guide — nudge them to match your actual recording.
-The demo opens on **`architecture.html`** (the pipeline diagram), then switches to the extension.
+Target length ~2:20. Timestamps are a guide — nudge them to match your actual recording.
+The demo opens on **`architecture.html`** (the pipeline diagram) and does most of the explaining
+there; once you reach the extension, keep the narration short — just show each piece working.
 Paste the **spoken lines only** into an AI-voice tool.
 
 | Time | On screen | Say (voiceover) |
 |------|-----------|-----------------|
-| 0:00 | `architecture.html` — top of the diagram | "Before I open the app, here's what's actually happening under the hood. We read the recipe page's visible text, wrap it in a prompt with our rules and a target JSON schema, and send it to two Gemini models — their answers stream back live." |
-| 0:18 | The three gates + retry loop | "Then, in the extension, every reply has to pass three gates: is it valid JSON, does it match the schema, and do the values make sense. If all three pass, we get clean JSON. If any fails, we retry once and feed the exact errors back — and that single retry rescues most misses. Gemini only enforces the shape; our gates are stricter." |
-| 0:40 | Switch to the extension + recipe page | "Now the real thing — here's the extension running next to a recipe page." |
-| 0:50 | Click **Clip this page** | "I press Clip this page, and both models start streaming their answers live, right here in the JSON panel." |
-| 1:02 | Model comparison cards | "At the top, the model comparison shows how each one did — whether the JSON was valid, on the first try, how fast, and the cost." |
-| 1:14 | Clipped section | "Below that, the Clipped section shows the finished recipe each model produced — title, ingredients, and steps. That's the actual useful output." |
-| 1:28 | Turn **Native off**, **Force failure on**, clip | "Now let me force a failure. I'll turn native schema off, turn force-failure on, and clip again." |
-| 1:40 | Red fields in the JSON | "The first reply is rejected. The failing fields are marked in red, with a plain-language note — a quantity written as text, an extra field, and a step numbered zero." |
-| 1:57 | Attempts / retry | "The retry hands the model its own error and asks again. One model fixes everything and comes back valid. The other still slips up — which shows the retry helps, but isn't a guarantee." |
-| 2:15 | Validation & attempts | "This section shows every attempt in full — exactly what failed, and what passed." |
-| 2:25 | **Under the hood** tab | "The Under the hood tab explains those same three checks in plain words, plus the exact schema." |
-| 2:40 | **Benchmark** tab | "And the Benchmark tab has the frozen results — both models, two modes, with success rate, valid-JSON rate, speed, and cost." |
-| 2:55 | GitHub repo | "Everything's on GitHub — the extension, the evaluation harness, and the results. Thanks for watching." |
+| 0:00 | `architecture.html` — top of the diagram | "Before I open the app, here's what's actually happening. We read the recipe page's visible text, wrap it in a prompt with our rules, and send it to two Gemini models — their answers stream back live." |
+| 0:18 | The three gates + retry loop | "Then, in the extension, every reply passes three gates: is it valid JSON, does it match the schema, and do the values make sense. If all three pass, we get clean JSON; if any fails, we retry once with the exact errors — and that single retry rescues most misses." |
+| 0:36 | The two modes (native / prompt-only) | "I also show the two ways we call the model: native, where the schema is enforced as it decodes, and prompt-only, where we just ask for JSON. Gemini only enforces the shape; our gates are stricter — and that's the comparison in the benchmark." |
+| 0:52 | Switch to the extension + recipe page | "Now the real thing — the extension next to a recipe page." |
+| 0:58 | Click **Clip this page** | "I clip the page. Both models stream live, and the comparison up top shows valid, first-try, speed and cost — exactly the flow from the diagram." |
+| 1:12 | Turn **Native off**, **Force failure on**, clip | "Now the retry. I force a bad reply — it's rejected, and the failing fields turn red." |
+| 1:26 | Attempts / retry | "The retry feeds those errors back, and attempt two is valid. One model recovers, the other doesn't — so the retry helps, but isn't a guarantee." |
+| 1:42 | **Under the hood** tab | "The Under the hood tab has those three checks in plain words, plus the exact schema." |
+| 1:54 | **Benchmark** tab | "And the Benchmark tab has the frozen numbers — both models, native versus prompt-only, with the failure reasons spelled out." |
+| 2:08 | GitHub repo | "Everything's on GitHub — the extension, the evaluation harness, and the results. Thanks for watching." |
 
 ### Spoken lines only (for pasting into a TTS tool)
-Before I open the app, here's what's actually happening under the hood. We read the recipe page's visible text, wrap it in a prompt with our rules and a target JSON schema, and send it to two Gemini models — their answers stream back live.
-Then, in the extension, every reply has to pass three gates: is it valid JSON, does it match the schema, and do the values make sense. If all three pass, we get clean JSON. If any fails, we retry once and feed the exact errors back — and that single retry rescues most misses. Gemini only enforces the shape; our gates are stricter.
-Now the real thing — here's the extension running next to a recipe page.
-I press Clip this page, and both models start streaming their answers live, right here in the JSON panel.
-At the top, the model comparison shows how each one did — whether the JSON was valid, on the first try, how fast, and the cost.
-Below that, the Clipped section shows the finished recipe each model produced — title, ingredients, and steps. That's the actual useful output.
-Now let me force a failure. I'll turn native schema off, turn force-failure on, and clip again.
-The first reply is rejected. The failing fields are marked in red, with a plain-language note — a quantity written as text, an extra field, and a step numbered zero.
-The retry hands the model its own error and asks again. One model fixes everything and comes back valid. The other still slips up — which shows the retry helps, but isn't a guarantee.
-This section shows every attempt in full — exactly what failed, and what passed.
-The Under the hood tab explains those same three checks in plain words, plus the exact schema.
-And the Benchmark tab has the frozen results — both models, two modes, with success rate, valid-JSON rate, speed, and cost.
+Before I open the app, here's what's actually happening. We read the recipe page's visible text, wrap it in a prompt with our rules, and send it to two Gemini models — their answers stream back live.
+Then, in the extension, every reply passes three gates: is it valid JSON, does it match the schema, and do the values make sense. If all three pass, we get clean JSON; if any fails, we retry once with the exact errors — and that single retry rescues most misses.
+I also show the two ways we call the model: native, where the schema is enforced as it decodes, and prompt-only, where we just ask for JSON. Gemini only enforces the shape; our gates are stricter — and that's the comparison in the benchmark.
+Now the real thing — the extension next to a recipe page.
+I clip the page. Both models stream live, and the comparison up top shows valid, first-try, speed and cost — exactly the flow from the diagram.
+Now the retry. I force a bad reply — it's rejected, and the failing fields turn red.
+The retry feeds those errors back, and attempt two is valid. One model recovers, the other doesn't — so the retry helps, but isn't a guarantee.
+The Under the hood tab has those three checks in plain words, plus the exact schema.
+And the Benchmark tab has the frozen numbers — both models, native versus prompt-only, with the failure reasons spelled out.
 Everything's on GitHub — the extension, the evaluation harness, and the results. Thanks for watching.
 
 ---
