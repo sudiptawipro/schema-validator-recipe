@@ -606,6 +606,14 @@ td { font-variant-numeric: tabular-nums; }
   font: 10.5px/1.6 var(--mono);
   color: var(--ink-faint);
 }
+.fail-legend {
+  margin-top: 16px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  font: 11.5px/1.5 var(--sans); color: var(--ink-soft);
+}
+.fail-legend b { color: var(--ink); }
+.fail-legend ul { margin: 8px 0 0; padding-left: 16px; }
+.fail-legend li { margin: 5px 0; }
 .explain {
   margin-top: 18px; padding: 13px 15px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);

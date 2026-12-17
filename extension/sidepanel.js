@@ -550,6 +550,23 @@ async function renderBaseline() {
   slot.append(el('h3', 'mode-label', 'Prompt only — JSON asked for, not enforced'));
   slot.append(makeTable('prompt'));
 
+  const legend = el('div', 'fail-legend');
+  legend.innerHTML =
+    'The <b>Failures</b> column counts <em>rejected attempts</em> before the retry — most are '
+    + 'rescued by the one retry, so <b>Success</b> can still be 100%. A failure here does not mean '
+    + 'native "broke":'
+    + '<ul>'
+    + '<li><b>network error</b> — Gemini’s server was busy (a 503). Nothing to do with the output; '
+    + 'a retry usually clears it.</li>'
+    + '<li><b>invalid JSON</b> — the stream was <b>cut off mid-reply</b>, so the JSON never finished. '
+    + 'Native guarantees the <em>shape</em> of what arrives, not that the server finishes sending it — '
+    + 'the retry re-asks and usually completes.</li>'
+    + '<li><b>schema mismatch</b> — wrong type or an extra field. Only happens in prompt mode; native prevents it.</li>'
+    + '<li><b>logic error</b> — shape is valid but a <em>value</em> is wrong (e.g. a unit with no quantity). '
+    + 'Native guarantees shape, not values — so this is caught by our own checks.</li>'
+    + '</ul>';
+  slot.append(legend);
+
   const p = data.provenance ?? {};
   slot.append(el('div', 'provenance',
     `run ${p.ranAt ?? '?'} · commit ${p.commit ?? '?'} · corpus ${p.corpusFiles ?? '?'} files` +
