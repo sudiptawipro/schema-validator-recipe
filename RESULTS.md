@@ -1,27 +1,27 @@
 # Baseline results
 
-Run `2026-12-15 17:32` · commit `uncommitted` · 3 tasks × 1 repeats = 12 calls · prices verified 2026-12-15
+Run `2026-12-17 06:26` · commit `aec66b7` · 3 tasks × 3 repeats = 36 calls · prices verified 2026-12-15
 
 ## Native schema — Gemini enforces the JSON shape
 
 | Model | Tasks | Success | 1st-try valid | Retry rescued | p50 ms | p95 ms | p50 TTFT | Cost /100 |
 |---|---|---|---|---|---|---|---|---|
-| `gemini-3.1-flash-lite` | 3 | 100% | 100% | 0 | 2623 | 2822 | 1327 | $0.0695 |
-| `gemini-3.5-flash-lite` | 3 | 67% | 0% | 2 | 6523 | 7188 | 932 | $0.1126 |
+| `gemini-3.1-flash-lite` | 3 | 100% | 100% | 0 | 2389 | 6501 | 1460 | $0.0695 |
+| `gemini-3.5-flash-lite` | 3 | 100% | 78% | 2 | 2060 | 4479 | 672 | $0.1459 |
 
 ## Prompt only — JSON asked for, not enforced
 
 | Model | Tasks | Success | 1st-try valid | Retry rescued | p50 ms | p95 ms | p50 TTFT | Cost /100 |
 |---|---|---|---|---|---|---|---|---|
-| `gemini-3.1-flash-lite` | 3 | 100% | 100% | 0 | 2188 | 2647 | 1159 | $0.0649 |
-| `gemini-3.5-flash-lite` | 3 | 100% | 100% | 0 | 6150 | 7440 | 4441 | $0.1028 |
+| `gemini-3.1-flash-lite` | 3 | 100% | 100% | 0 | 3957 | 13714 | 2457 | $0.0649 |
+| `gemini-3.5-flash-lite` | 3 | 78% | 78% | 0 | 1012 | 2663 | 721 | $0.0910 |
 
 ## Failure modes
 
 - `gemini-3.1-flash-lite` (native): no rejected attempts
 - `gemini-3.1-flash-lite` (prompt): no rejected attempts
-- `gemini-3.5-flash-lite` (native): semantic ×1, transport ×1, parse ×2
-- `gemini-3.5-flash-lite` (prompt): no rejected attempts
+- `gemini-3.5-flash-lite` (native): semantic ×2
+- `gemini-3.5-flash-lite` (prompt): transport ×2
 
 ## Conclusions
 
