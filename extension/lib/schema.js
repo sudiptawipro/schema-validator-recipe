@@ -55,7 +55,7 @@ export const RECIPE_SCHEMA = {
 // keywords it rejects is what keeps Ajv strictly stronger than the API-level
 // constraint: native structured output guarantees shape, not bounds. That gap
 // is where the retry path stays alive.
-const GEMINI_DROPS = new Set([
+export const GEMINI_DROPS = new Set([
   '$schema', 'additionalProperties', 'minLength', 'maxLength',
   'minimum', 'maximum', 'minItems', 'maxItems'
 ]);
